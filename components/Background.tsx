@@ -12,7 +12,7 @@ export default function Background() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const GAP = 34;
-    const colors = ["25,194,127", "242,194,48", "216,66,59"];
+    const green = "25,194,127";
     const ripples: { x: number; y: number; r: number; a: number }[] = [];
     const pointer = { x: -999, y: -999 };
     let w = 0;
@@ -43,15 +43,15 @@ export default function Background() {
           const y = j * GAP;
           let boost = 0;
           const pd = Math.hypot(x - pointer.x, y - pointer.y);
-          if (pd < 110) boost = Math.max(boost, 1 - pd / 110);
+          if (pd < 80) boost = Math.max(boost, (1 - pd / 80) * 0.5);
           for (const rp of ripples) {
             const d = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rp.r);
             if (d < 28) boost = Math.max(boost, (1 - d / 28) * rp.a);
           }
           if (boost > 0.02) {
-            ctx!.fillStyle = "rgba(" + colors[(i + j) % 3] + "," + (0.25 + boost * 0.75) + ")";
+            ctx!.fillStyle = "rgba(" + green + "," + (0.15 + boost * 0.35) + ")";
             ctx!.beginPath();
-            ctx!.arc(x, y, 1.2 + boost * 2.6, 0, Math.PI * 2);
+            ctx!.arc(x, y, 1.2 + boost * 1.2, 0, Math.PI * 2);
             ctx!.fill();
           } else {
             ctx!.fillStyle = "rgba(" + base + "," + (dark ? 0.13 : 0.18) + ")";
@@ -60,7 +60,7 @@ export default function Background() {
         }
       }
       for (const rp of ripples) {
-        ctx!.strokeStyle = "rgba(25,194,127," + rp.a * 0.6 + ")";
+        ctx!.strokeStyle = "rgba(" + green + "," + rp.a * 0.25 + ")";
         ctx!.lineWidth = 1.5;
         ctx!.beginPath();
         ctx!.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
@@ -70,8 +70,8 @@ export default function Background() {
 
     function tick() {
       for (let k = ripples.length - 1; k >= 0; k--) {
-        ripples[k].r += 4;
-        ripples[k].a -= 0.012;
+        ripples[k].r += 1.5;
+        ripples[k].a -= 0.006;
         if (ripples[k].a <= 0) ripples.splice(k, 1);
       }
       draw();
@@ -85,7 +85,7 @@ export default function Background() {
     function onDown(e: PointerEvent) {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      if (ripples.length < 6) ripples.push({ x: e.clientX, y: e.clientY, r: 0, a: 1 });
+      if (ripples.length < 3) ripples.push({ x: e.clientX, y: e.clientY, r: 0, a: 1 });
     }
     function onUp(e: PointerEvent) {
       if (e.pointerType !== "mouse") {
