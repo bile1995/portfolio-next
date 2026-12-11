@@ -24,16 +24,8 @@ const projects: Project[] = [
     title: "Smart waste sorting and collection system",
     desc: "My senior project. Role-based dashboards for administrators, collectors, and residents, with real-time monitoring, notifications for full bins, and collection logging.",
     tech: ["PHP", "MySQL", "Bootstrap", "JavaScript", "HTML", "CSS"],
-    // image: "/projects/smartwaste.png",
+     image: "/projects/smartwaste.jpg",
     code: "https://github.com/bile1995/final-project",
-  },
-  {
-    title: "Viator website replica",
-    desc: "A five-page, responsive front-end replica of the Viator trip guide site, built to practice reproducing real layouts.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    // image: "/projects/viator.png",
-    // live: "https://your-viator-link.vercel.app",
-    // code: "https://github.com/bile1995/viator-replica",
   },
 ];
 

@@ -3,7 +3,7 @@ import SectionHeading from "./SectionHeading";
 const facts = [
   ["Based in", "Addis Ababa, Ethiopia"],
   ["Degree", "BSc Computer Science, Unity University (February 2026)"],
-  ["Languages", "English (fluent), Amharic (native)"],
+  ["Languages", "Somali (fluent), Amharic (native), English (fluent)"],
   ["Focus", "Full-stack web applications"],
 ];
 
