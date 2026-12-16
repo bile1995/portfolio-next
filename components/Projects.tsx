@@ -21,10 +21,19 @@ const projects: Project[] = [
     note: "Runs on a free server, so the first load can take about a minute.",
   },
   {
+    title: "Hospital queue management system",
+    desc: "Replaces shouting and paper lists in hospital waiting rooms. Reception issues numbered tickets, staff call the next patient, a waiting-room screen shows who is next, and patients check their place in line from their phone. Includes an admin dashboard with wait times and busy hours.",
+    tech: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "JWT"],
+    image: "/projects/display.jpeg",
+    live: "https://client-queue-bond.vercel.app",
+    code: "https://github.com/bile1995/queue-system",
+    note: "Demo with sample data. The first load can take about a minute.",
+  },
+  {
     title: "Smart waste sorting and collection system",
     desc: "My senior project. Role-based dashboards for administrators, collectors, and residents, with real-time monitoring, notifications for full bins, and collection logging.",
     tech: ["PHP", "MySQL", "Bootstrap", "JavaScript", "HTML", "CSS"],
-     image: "/projects/smartwaste.jpg",
+    image: "/projects/smartwaste.jpg",
     code: "https://github.com/bile1995/final-project",
   },
 ];
